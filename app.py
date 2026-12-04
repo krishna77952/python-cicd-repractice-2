@@ -1,4 +1,4 @@
 def greet():
-    return "Hello DevOps! Feature branch working."
+    return "Hello DevOps! Troubleshooting practice."
 
 print(greet())
