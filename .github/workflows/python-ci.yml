@@ -1,17 +1,16 @@
-name: Python CI
+name: Complete Python CI-CD
 
 on:
   push:
     branches:
       - main
-      - feature/update-greeting
 
   pull_request:
     branches:
       - main
 
 jobs:
-  test:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,12 +25,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Python application
+      - name: Run application
         run: python app.py
 
       - name: Run tests
         run: pytest
+
       - name: Check secret availability
+        if: github.event_name == 'push'
         env:
           DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
         run: |
@@ -41,3 +42,7 @@ jobs:
             echo "Secret is missing"
             exit 1
           fi
+
+      - name: Deployment demo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "Deployment stage completed successfully!"
