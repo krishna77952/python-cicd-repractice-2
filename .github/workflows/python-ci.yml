@@ -1,6 +1,14 @@
 name: Python CI
 
-on: push
+on:
+  push:
+    branches:
+      - main
+      - feature/update-greeting
+
+  pull_request:
+    branches:
+      - main
 
 jobs:
   test:
